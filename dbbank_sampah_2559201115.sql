@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 11 Nov 2026 pada 14.27
+-- Waktu pembuatan: 22 Des 2026 pada 02.36
 -- Versi server: 10.11.16-MariaDB
 -- Versi PHP: 8.3.36
 
@@ -133,10 +133,10 @@ INSERT INTO `tbl_penukaran_1115` (`id_tukar`, `id_nasabah`, `id_petugas`, `kode_
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `tbl_petugas`
+-- Struktur dari tabel `tbl_petugas_1115`
 --
 
-CREATE TABLE `tbl_petugas` (
+CREATE TABLE `tbl_petugas_1115` (
   `id_petugas` varchar(10) NOT NULL,
   `nama_petugas` varchar(50) NOT NULL,
   `username` varchar(10) NOT NULL,
@@ -145,10 +145,10 @@ CREATE TABLE `tbl_petugas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `tbl_petugas`
+-- Dumping data untuk tabel `tbl_petugas_1115`
 --
 
-INSERT INTO `tbl_petugas` (`id_petugas`, `nama_petugas`, `username`, `password`, `no_hp`) VALUES
+INSERT INTO `tbl_petugas_1115` (`id_petugas`, `nama_petugas`, `username`, `password`, `no_hp`) VALUES
 ('1', 'Alifa', 'alifa', 12345, '081234567890'),
 ('2', 'Alvin', 'alvin', 12345, '081298765432');
 
@@ -171,7 +171,8 @@ CREATE TABLE `tbl_setoran_1115` (
 
 INSERT INTO `tbl_setoran_1115` (`id_storan`, `id_nasabah`, `id_petugas`, `tgl_storan`) VALUES
 ('1', '1', '2', '2026-11-11 00:00:00'),
-('2', '2', '1', '2026-11-11 00:00:00');
+('2', '2', '1', '2026-11-11 00:00:00'),
+('str01', '1', '2', '2026-09-05 09:50:00');
 
 --
 -- Indeks untuk tabel yang dibuang
@@ -213,9 +214,9 @@ ALTER TABLE `tbl_penukaran_1115`
   ADD KEY `kode_hadiah` (`kode_hadiah`);
 
 --
--- Indeks untuk tabel `tbl_petugas`
+-- Indeks untuk tabel `tbl_petugas_1115`
 --
-ALTER TABLE `tbl_petugas`
+ALTER TABLE `tbl_petugas_1115`
   ADD PRIMARY KEY (`id_petugas`);
 
 --
@@ -242,7 +243,7 @@ ALTER TABLE `tbl_detail_storan_1115`
 --
 ALTER TABLE `tbl_penukaran_1115`
   ADD CONSTRAINT `tbl_penukaran_1115_ibfk_1` FOREIGN KEY (`id_nasabah`) REFERENCES `tbl_nasabah_1115` (`id_nasabah`),
-  ADD CONSTRAINT `tbl_penukaran_1115_ibfk_2` FOREIGN KEY (`id_petugas`) REFERENCES `tbl_petugas` (`id_petugas`),
+  ADD CONSTRAINT `tbl_penukaran_1115_ibfk_2` FOREIGN KEY (`id_petugas`) REFERENCES `tbl_petugas_1115` (`id_petugas`),
   ADD CONSTRAINT `tbl_penukaran_1115_ibfk_3` FOREIGN KEY (`kode_hadiah`) REFERENCES `tbl_hadiah_1115` (`kode_hadiah`);
 
 --
@@ -250,7 +251,7 @@ ALTER TABLE `tbl_penukaran_1115`
 --
 ALTER TABLE `tbl_setoran_1115`
   ADD CONSTRAINT `tbl_setoran_1115_ibfk_1` FOREIGN KEY (`id_nasabah`) REFERENCES `tbl_nasabah_1115` (`id_nasabah`),
-  ADD CONSTRAINT `tbl_setoran_1115_ibfk_2` FOREIGN KEY (`id_petugas`) REFERENCES `tbl_petugas` (`id_petugas`);
+  ADD CONSTRAINT `tbl_setoran_1115_ibfk_2` FOREIGN KEY (`id_petugas`) REFERENCES `tbl_petugas_1115` (`id_petugas`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
