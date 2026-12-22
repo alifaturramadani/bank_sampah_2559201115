@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Setoran - Bank Sampah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bank Sampah</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="nasabah.html">Data Nasabah</a></li>
+                <li><a href="petugas.html">Data Petugas</a></li>
+                <li><a href="hadiah.html">Data Hadiah</a></li>
+                <li><a href="jenis_sampah.html">Data Jenis Sampah</a></li>
+                <li><a href="setoran.html">Data Setoran</a></li>
+                <li><a href="penukaran.html">Data Penukaran</a></li>
+                <li><a href="detail_setoran.html">Detail Setoran</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="sidebar">
+        <h2>Bank Sampah</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="setoran.html" class="active">Data Setoran</a>
+    </div>
+    <div class="container">
+        <h2>Data Setoran</h2>
+                <form method="POST" action="setoran.html">
+            <h3>Tambah Setoran</h3>
+            <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+            <input type="hidden" name="aksi" value="tambah">
+            
+            <label for="id_storan">ID Setoran:</label>
+            <input type="text" id="id_storan" name="id_storan" maxlength="10"
+                   value=""
+                   placeholder="Contoh: STR001"  required>
+
+            <label for="id_nasabah">Nasabah:</label>
+            <select id="id_nasabah" name="id_nasabah" required>
+                <option value="">-- Pilih Nasabah --</option>
+                                                            <option value="1" >
+                            1 - Alifa                        </option>
+                                            <option value="2" >
+                            2 - Alvin                        </option>
+                                                </select>
+
+            <label for="id_petugas">Petugas:</label>
+            <select id="id_petugas" name="id_petugas" required>
+                <option value="">-- Pilih Petugas --</option>
+                                                            <option value="1" >
+                            1 - Alifa                        </option>
+                                            <option value="2" >
+                            2 - Alvin                        </option>
+                                                </select>
+
+            <label for="tgl_storan">Tanggal & Waktu Setoran:</label>
+            <input type="datetime-local" id="tgl_storan" name="tgl_storan"
+                   value="" required>
+
+            <button type="submit">Tambah</button>
+                    </form>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Setoran</th>
+                        <th>Nasabah</th>
+                        <th>Petugas</th>
+                        <th>Tanggal & Waktu Setoran</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                        <tr>
+                                <td>1</td>
+                                <td>1 - Alifa</td>
+                                <td>2 - Alvin</td>
+                                <td>11-11-2026 00:00</td>
+                                <td>
+                                    <a href="setoran.php?edit=1" class="btn-edit">Edit</a>
+                                    <form method="POST" action="setoran.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data setoran ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="id_storan" value="1">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>2</td>
+                                <td>2 - Alvin</td>
+                                <td>1 - Alifa</td>
+                                <td>11-11-2026 00:00</td>
+                                <td>
+                                    <a href="setoran.php?edit=2" class="btn-edit">Edit</a>
+                                    <form method="POST" action="setoran.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data setoran ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="id_storan" value="2">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>str01</td>
+                                <td>1 - Alifa</td>
+                                <td>2 - Alvin</td>
+                                <td>05-09-2026 09:50</td>
+                                <td>
+                                    <a href="setoran.php?edit=str01" class="btn-edit">Edit</a>
+                                    <form method="POST" action="setoran.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data setoran ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="id_storan" value="str01">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                            </tbody>
+            </table>
+        </div>
+        <a href="index.html" class="btn-back">Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>

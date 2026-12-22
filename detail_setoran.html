@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Setoran - Bank Sampah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bank Sampah</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="nasabah.html">Data Nasabah</a></li>
+                <li><a href="petugas.html">Data Petugas</a></li>
+                <li><a href="hadiah.html">Data Hadiah</a></li>
+                <li><a href="jenis_sampah.html">Data Jenis Sampah</a></li>
+                <li><a href="setoran.html">Data Setoran</a></li>
+                <li><a href="penukaran.html">Data Penukaran</a></li>
+                <li><a href="detail_setoran.html">Detail Setoran</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="sidebar">
+        <h2>Bank Sampah</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="detail_setoran.html" class="active">Detail Setoran</a>
+    </div>
+    <div class="container">
+        <h2>Detail Setoran</h2>
+                <form method="POST" action="detail_setoran.html">
+            <h3>Tambah Detail Setoran</h3>
+            <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+            <input type="hidden" name="aksi" value="tambah">
+
+            <label for="id_detail">ID Detail:</label>
+            <input type="text" id="id_detail" name="id_detail" maxlength="10"
+                   value=""
+                   placeholder="Contoh: DTL001"  required>
+
+            <label for="id_storan">ID Setoran:</label>
+            <select id="id_storan" name="id_storan" required>
+                <option value="">-- Pilih Setoran --</option>
+                                                            <option value="1" >
+                            1 - Alifa (11-11-2026)                        </option>
+                                            <option value="2" >
+                            2 - Alvin (11-11-2026)                        </option>
+                                            <option value="str01" >
+                            str01 - Alifa (05-09-2026)                        </option>
+                                                </select>
+
+            <label for="kode_sampah">Jenis Sampah:</label>
+            <select id="kode_sampah" name="kode_sampah" required>
+                <option value="">-- Pilih Jenis Sampah --</option>
+                                                            <option value="SMP02" >
+                            SMP02 - Kardus Bekas (1500 poin/kg)                        </option>
+                                            <option value="SMP01" >
+                            SMP01 - Plastik Botol (2000 poin/kg)                        </option>
+                                                </select>
+
+            <label for="berat_kg">Berat (Kg):</label>
+            <input type="number" id="berat_kg" name="berat_kg" min="1"
+                   value="" placeholder="Contoh: 5" required>
+
+            <button type="submit">Tambah</button>
+                    </form>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Detail</th>
+                        <th>ID Setoran (Nasabah)</th>
+                        <th>Jenis Sampah</th>
+                        <th>Berat (Kg)</th>
+                        <th>Total Poin</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                                                    <tr>
+                                <td>1</td>
+                                <td>1 - Alifa</td>
+                                <td>SMP01 - Plastik Botol</td>
+                                <td>2 kg</td>
+                                <td>4.000 poin</td>
+                                <td>
+                                    <a href="detail_setoran.php?edit=1" class="btn-edit">Edit</a>
+                                    <form method="POST" action="detail_setoran.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data detail setoran ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="id_detail" value="1">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>2</td>
+                                <td>1 - Alifa</td>
+                                <td>SMP02 - Kardus Bekas</td>
+                                <td>3 kg</td>
+                                <td>4.500 poin</td>
+                                <td>
+                                    <a href="detail_setoran.php?edit=2" class="btn-edit">Edit</a>
+                                    <form method="POST" action="detail_setoran.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data detail setoran ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="id_detail" value="2">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                            </tbody>
+            </table>
+        </div>
+        <a href="index.html" class="btn-back">Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>

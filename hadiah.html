@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Hadiah - Bank Sampah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bank Sampah</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="nasabah.html">Data Nasabah</a></li>
+                <li><a href="petugas.html">Data Petugas</a></li>
+                <li><a href="hadiah.html">Data Hadiah</a></li>
+                <li><a href="jenis_sampah.html">Data Jenis Sampah</a></li>
+                <li><a href="Setoran.html">Data Setoran</a></li>
+                <li><a href="penukaran.html">Data Penukaran</a></li>
+                <li><a href="detail_setoran.html">Detail Setoran </a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="sidebar">
+        <h2>Bank Sampah</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="hadiah.html" class="active">Data Hadiah</a>
+    </div>
+    <div class="container">
+        <h2>Data Hadiah</h2>
+                <form method="POST" action="hadiah.html">
+            <h3>Tambah Hadiah</h3>
+            <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+            <input type="hidden" name="aksi" value="tambah">
+            <label for="kode_hadiah">Kode Hadiah:</label>
+            <input type="text" id="kode_hadiah" name="kode_hadiah" maxlength="10"
+                   value=""
+                   placeholder="Contoh: HD001"  required>
+            <label for="nama_hadiah">Nama Hadiah:</label>
+            <input type="text" id="nama_hadiah" name="nama_hadiah" maxlength="50"
+                   value="" placeholder="Contoh: Minyak Goreng 1L" required>
+            <label for="stok">Stok:</label>
+            <input type="number" id="stok" name="stok" step="0.01" min="0" max="99999999.99"
+                   value="" placeholder="Contoh: 10 atau 10.50" required>
+            <label for="poin_tukar">Poin Tukar:</label>
+            <input type="number" id="poin_tukar" name="poin_tukar" step="0.01" min="0" max="99999999.99"
+                   value="" placeholder="Contoh: 1000" required>
+            <label for="status">Status:</label>
+            <input type="text" id="status" name="status" maxlength="20"
+                   value="" placeholder="Contoh: Tersedia (Opsional)">
+            <button type="submit">Tambah</button>
+                    </form>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode Hadiah</th>
+                        <th>Nama Hadiah</th>
+                        <th>Stok</th>
+                        <th>Poin Tukar</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                        <tr>
+                                <td>HDH01</td>
+                                <td>Minyak Goreng 1L</td>
+                                <td>10.00</td>
+                                <td>2000.00</td>
+                                <td>Tersedia</td>
+                                <td>
+                                    <a href="hadiah.php?edit=HDH01" class="btn-edit">Edit</a>
+                                    <form method="POST" action="hadiah.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data hadiah ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="kode_hadiah" value="HDH01">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>HDH02</td>
+                                <td>Gula Pasir 1Kg</td>
+                                <td>15.00</td>
+                                <td>1500.00</td>
+                                <td>Habis</td>
+                                <td>
+                                    <a href="hadiah.php?edit=HDH02" class="btn-edit">Edit</a>
+                                    <form method="POST" action="hadiah.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data hadiah ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="kode_hadiah" value="HDH02">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                            </tbody>
+            </table>
+        </div>
+        <a href="index.html" class="btn-back">Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>

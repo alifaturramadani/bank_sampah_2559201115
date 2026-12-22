@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Jenis Sampah - Bank Sampah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bank Sampah</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="nasabah.html">Data Nasabah</a></li>
+                <li><a href="petugas.html">Data Petugas</a></li>
+                <li><a href="hadiah.html">Data Hadiah</a></li>
+                <li><a href="jenis_sampah.html">Data Jenis Sampah</a></li>
+                <li><a href="Setoran.html">Data Setoran</a></li>
+                <li><a href="penukaran.html">Data Penukaran</a></li>
+                <li><a href="detail_setoran.html">Detail Setoran </a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="sidebar">
+        <h2>Bank Sampah</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="jenis_sampah.html" class="active">Data Jenis Sampah</a>
+    </div>
+    <div class="container">
+        <h2>Data Jenis Sampah</h2>
+                <form method="POST" action="jenis_sampah.html">
+            <h3>Tambah Jenis Sampah</h3>
+            <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+            <input type="hidden" name="aksi" value="tambah">
+            <label for="kode_sampah">Kode Sampah:</label>
+            <input type="text" id="kode_sampah" name="kode_sampah" maxlength="10"
+                   value=""
+                   placeholder="Contoh: SMP001"  required>
+            <label for="nama_sampah">Nama Sampah:</label>
+            <input type="text" id="nama_sampah" name="nama_sampah" maxlength="50"
+                   value="" placeholder="Contoh: Botol Plastik" required>
+            <label for="satuan">Satuan (Angka):</label>
+            <input type="number" id="satuan" name="satuan" min="0"
+                   value="" placeholder="Contoh: 1" required>
+            <label for="poin_per_kg">Poin per Kg:</label>
+            <input type="number" id="poin_per_kg" name="poin_per_kg" min="0"
+                   value="" placeholder="Contoh: 500" required>
+            <label for="status">Status:</label>
+            <input type="text" id="status" name="status" maxlength="20"
+                   value="" placeholder="Contoh: Aktif (Opsional)">
+            <button type="submit">Tambah</button>
+                    </form>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode Sampah</th>
+                        <th>Nama Sampah</th>
+                        <th>Satuan</th>
+                        <th>Poin per Kg</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                        <tr>
+                                <td>SMP01</td>
+                                <td>Plastik Botol</td>
+                                <td>0</td>
+                                <td>2000</td>
+                                <td>Aktif</td>
+                                <td>
+                                    <a href="jenis_sampah.php?edit=SMP01" class="btn-edit">Edit</a>
+                                    <form method="POST" action="jenis_sampah.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data jenis sampah ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="kode_sampah" value="SMP01">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>SMP02</td>
+                                <td>Kardus Bekas</td>
+                                <td>0</td>
+                                <td>1500</td>
+                                <td>Tidak Aktif</td>
+                                <td>
+                                    <a href="jenis_sampah.php?edit=SMP02" class="btn-edit">Edit</a>
+                                    <form method="POST" action="jenis_sampah.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data jenis sampah ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input type="hidden" name="kode_sampah" value="SMP02">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                            </tbody>
+            </table>
+        </div>
+        <a href="index.html" class="btn-back">Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>

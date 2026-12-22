@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Petugas - Bank Sampah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bank Sampah</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="nasabah.html">Data Nasabah</a></li>
+                <li><a href="petugas.html">Data Petugas</a></li>
+                <li><a href="hadiah.html">Data Hadiah</a></li>
+                <li><a href="jenis_sampah.html">Data Jenis Sampah</a></li>
+                <li><a href="Setoran.html">Data Setoran</a></li>
+                <li><a href="penukaran.html">Data Penukaran</a></li>
+                <li><a href="detail_setoran.html">Detail Setoran </a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="sidebar">
+        <h2>Bank Sampah</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="petugas.html" class="active">Data Petugas</a>
+    </div>
+    <div class="container">
+        <h2>Data Petugas</h2>
+                <form method="POST" action="petugas.html">
+            <h3>Tambah Petugas</h3>
+            <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+            <input type="hidden" name="aksi" value="tambah">
+            <label for="id_petugas">ID Petugas:</label>
+            <input type="text" id="id_petugas" name="id_petugas" maxlength="10"
+                   value=""
+                   placeholder="Contoh: PTG001"  required>
+            <label for="nama_petugas">Nama Petugas:</label>
+            <input type="text" id="nama_petugas" name="nama_petugas" maxlength="50"
+                   value="" placeholder="Nama petugas" required>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" maxlength="10"
+                   value="" placeholder="Username (maks 10 karakter)" required>
+            <label for="password">Password:</label>
+            <input type="text" id="password" name="password" maxlength="11"
+                   pattern="[0-9]{1,11}" value=""
+                   placeholder="Password angka (maks 11 digit)" required>
+            <label for="no_hp">Nomor HP:</label>
+            <input type="tel" id="no_hp" name="no_hp" maxlength="13" minlength="10"
+                   pattern="[0-9]{10,13}" value=""
+                   placeholder="Contoh: 081234567890" required>
+            <button type="submit">Tambah</button>
+                    </form>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Petugas</th>
+                        <th>Nama Petugas</th>
+                        <th>Username</th>
+                        <th>Password</th>
+                        <th>No. HP</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                        <tr>
+                                <td>1</td>
+                                <td>Alifa</td>
+                                <td>alifa</td>
+                                <td>12345</td>
+                                <td>081234567890</td>
+                                <td>
+                                    <a href="petugas.php?edit=1" class="btn-edit">Edit</a>
+                                    <form method="POST" action="petugas.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data petugas ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="id_petugas" value="1">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>2</td>
+                                <td>Alvin</td>
+                                <td>alvin</td>
+                                <td>12345</td>
+                                <td>081298765432</td>
+                                <td>
+                                    <a href="petugas.php?edit=2" class="btn-edit">Edit</a>
+                                    <form method="POST" action="petugas.html" style="display:inline; padding:0; margin:0; border:0; box-shadow:none; background:transparent;"
+                                          onsubmit="return confirm('Yakin ingin menghapus data petugas ini?');">
+                                        <input type="hidden" name="csrf_token" value="4129613879954c974d69d9fb7464b49c5d96143b748aaab67acda9bc445c951d">
+                                        <input type="hidden" name="id_petugas" value="2">
+                                        <button type="submit" class="btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                                                            </tbody>
+            </table>
+        </div>
+        <a href="index.html" class="btn-back">Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>
